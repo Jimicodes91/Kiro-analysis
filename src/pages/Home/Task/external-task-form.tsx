@@ -155,7 +155,6 @@ const ExternalTaskForm = () => {
     }
   }, [initialProjectId, initialProjectTypeId, navigate]);
 
-  if (!initialProjectId || !initialProjectTypeId) return null;
 
   const getReturnPath = () => {
     if (from === "admin") return "/admin?selectedTab=task";
@@ -178,6 +177,9 @@ const ExternalTaskForm = () => {
     const list = extractList(clientsQuery?.value);
     return list.map((c: any) => ({ id: c.id, label: c.name || c.email || "Unknown" }));
   }, [clientsQuery?.value]);
+
+  // Rendered after every hook so hook order never changes between renders (rules of hooks).
+  if (!initialProjectId || !initialProjectTypeId) return null;
 
   const onSubmit = async (data: ExternalFormData) => {
     const payload = buildExternalTaskPayload(data, {

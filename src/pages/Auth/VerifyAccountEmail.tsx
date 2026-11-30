@@ -22,8 +22,8 @@ import { z } from "zod";
 import VerificationCard from "./VerificationCard";
 
 const FormSchema = z.object({
-  pin: z.string().min(4, {
-    message: "Your one-time password must be 4 characters.",
+  pin: z.string().min(6, {
+    message: "Your one-time password must be 6 characters.",
   }),
 });
 
@@ -88,7 +88,7 @@ const VerifyAccountEmail = () => {
               Verify your email
             </Heading>
             <p className="text-[#0000004D] text-sm font-medium">
-              We've sent a 4-digit code to your email address to continue
+              We've sent a 6-digit code to your email address to continue
             </p>
           </div>
 
@@ -102,7 +102,7 @@ const VerifyAccountEmail = () => {
                     <FormControl>
                       <InputOTP
                         pattern={REGEXP_ONLY_DIGITS}
-                        maxLength={4}
+                        maxLength={6}
                         className="space-x-3"
                         containerClassName="justify-center"
                         {...field}
@@ -111,6 +111,8 @@ const VerifyAccountEmail = () => {
                         <InputOTPSlot index={1} />
                         <InputOTPSlot index={2} />
                         <InputOTPSlot index={3} />
+                        <InputOTPSlot index={4} />
+                        <InputOTPSlot index={5} />
                       </InputOTP>
                     </FormControl>
                     <FormMessage />

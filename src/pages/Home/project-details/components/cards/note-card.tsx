@@ -5,6 +5,7 @@ import { NoteDetails } from "@/types/api.types";
 import { formatRelative } from "date-fns";
 import { Dot, MessageCircleDashed } from "lucide-react";
 import NoteCommentSection from "../../template/note-comment-template";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 
 export default function NoteCard({ note }: { note: NoteDetails }) {
   const { isOpen, onToggle } = useDisclosure();
@@ -28,7 +29,7 @@ export default function NoteCard({ note }: { note: NoteDetails }) {
         <p
           className="text-sm text-primary note-details"
           dangerouslySetInnerHTML={{
-            __html: note.content,
+            __html: sanitizeHtml(note.content),
           }}
         ></p>
         <Button
