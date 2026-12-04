@@ -359,7 +359,9 @@ export const ENDPOINTS = {
   GET_NOTE_DETAILS: (projectId: string, noteId: string) =>
     `projects/${projectId}/notes/${noteId}`,
   TOGGLE_NOTE_PIN_STATE: (projectId: string, noteId: string) =>
-    `projects/${projectId}/notes/${noteId}/pin`,
+    `projects/${projectId}/notes/${noteId}/pin-state`,
+  SET_NOTE_VISIBILITY: (projectId: string, noteId: string) =>
+    `projects/${projectId}/notes/${noteId}/visibility`,
 
   // 4.1 Notes => Comments
   ADD_NOTE_COMMENT: (projectId: string, noteId: string) =>

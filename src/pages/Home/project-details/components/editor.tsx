@@ -67,6 +67,8 @@ export default function CustomEditor({ projectId }: { projectId: string }) {
   const [html, setHtml] = React.useState("");
   const createNote = useCreateNote(projectId);
   const [isPinned, setIsPinned] = React.useState(false);
+  // Notes are internal unless staff choose to show them in the client portal.
+  const [isVisibleToClient, setIsVisibleToClient] = React.useState(false);
 
   const createNoteHandler = () => {
     createNote
@@ -75,10 +77,12 @@ export default function CustomEditor({ projectId }: { projectId: string }) {
         mentions: [],
         attachments: [],
         is_pinned: isPinned,
+        is_visible_to_client: isVisibleToClient,
       })
       .then(() => {
         // Reset after send
         setIsPinned(false);
+        setIsVisibleToClient(false);
         setHtml("");
       })
       .catch(console.error);
@@ -112,6 +116,20 @@ export default function CustomEditor({ projectId }: { projectId: string }) {
               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
               Pin Note
+            </label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="note-show-to-client"
+              checked={isVisibleToClient}
+              onCheckedChange={(e) => setIsVisibleToClient(e === true)}
+            />
+            <label
+              htmlFor="note-show-to-client"
+              title="Clients on this project will see this note in their portal"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Show to client
             </label>
           </div>
 

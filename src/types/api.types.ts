@@ -155,6 +155,8 @@ export interface NoteDetails {
   author_id: string;
   content: string;
   author: Author;
+  /** Shown in the client portal when true. Notes are internal by default. */
+  is_visible_to_client?: boolean | number;
 }
 
 export interface Author {
