@@ -10,6 +10,7 @@ import useGetProjectTasks from "@/hooks/project-modules/tasks/use-get-project-ta
 import useGetUser from "@/hooks/user/use-get-user";
 import { safeFormatDate } from "@/lib/utils";
 import { useClientProjectContext } from "@/pages/Home/Project/context/client-project-context";
+import TeamNotesCard from "./components/team-notes-card";
 import { getUserSession } from "@/services/api.service";
 import { buildGreeting } from "@/utils/greeting";
 import { calculateMilestoneDates, formatMilestoneDate } from "@/utils/milestone-dates";
@@ -285,6 +286,9 @@ export default function ClientHomePage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Notes the firm chose to share with the client */}
+      <TeamNotesCard projectId={projectId} />
     </div>
   );
 }

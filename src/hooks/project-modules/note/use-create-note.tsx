@@ -7,6 +7,8 @@ export interface CreateNoteRequest {
   mentions: string[];
   attachments: string[];
   is_pinned: boolean;
+  /** Show this note in the client portal. Defaults to internal (false). */
+  is_visible_to_client?: boolean;
 }
 const useCreateNote = (projectId: string) => {
   const queryClient = useQueryClient();
